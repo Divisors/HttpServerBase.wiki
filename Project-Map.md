@@ -6,7 +6,7 @@ This is a list of features that should be implemented in the final version; a sp
     - [ ] _DDoS filtering_
   - [x] Read from sockets
       - [x] `TcpChannel` read events work
-  - [ ] Write to sockets
-      - [ ] `TcpChannel` write events work
-      - [ ] Data buffering
-      - [ ] Some sort of writing multiple, small chunks of data at the same time
+  - [x] Write to sockets
+      - [x] `TcpChannel` write events work
+      - [x] Data buffering
+      - [x] Some sort of writing multiple, small chunks of data at the same time
