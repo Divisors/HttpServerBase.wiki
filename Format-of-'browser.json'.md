@@ -45,7 +45,7 @@ In this, `token` is the parsed UA token to search in, starting from 0. Negative 
 
 Will take the 'version' field of the second token and store it under `browser.version`.
 
-### Static parse rule
+#### Static parse rule
 In contrast to the rues above, that manipulate the data stored in UA tokens, a static parse rule only sets a k/v pair to a certain value. These can be used to set data that was validated by the `PatternRule`s.
 
     interface StaticParseRule {
