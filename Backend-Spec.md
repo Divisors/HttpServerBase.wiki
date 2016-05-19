@@ -2,6 +2,28 @@ The key words "`MUST`", "`MUST NOT`", "`REQUIRED`", "`SHALL`", "`SHALL NOT`", "`
 [RFC 2119](https://www.ietf.org/rfc/rfc2119).
 
 ------
+### Table of Contents
+- [Scope](#scope)
+- [Definitons](#definitions)
+- [Server](#server)
+    - [User Agent Detection](#user-agent-detection)
+    - [Resources](#resources)
+    - [Cache Control](#cache-control)
+        - [Etags](#etags)
+    - [Encryption](#encryption)
+    - [Compression](#compression)
+- [Agents](#agents)
+	- [Logging](#logging)
+	- [Plugins](#plugins)
+	- [Agent Groups](#agent Groups)
+		- [Nesting](#nesting)
+		- [Built-in Agent Groups](#built-in-agent-groups)
+- [Permissions](#permissions)
+	- [Entity specifiers](#entity-specifiers)
+	- [Flat Notation](#flat-notation)
+	- [PSN](#psn)
+	- [Importance](#importance)
+
 # Draft
 This specification is a **DRAFT**, and should be treated as such.
 
@@ -43,7 +65,7 @@ All sensitive information MUST be encrypted between the server to the client. In
 ## Compression
 If a user agent declares support for HTTP compression, the server SHOULD respond with a compressed version of the response. If the user agent requests over an encrypted connection, even if it declares support for compression, the server MUST NOT respond with a compressed resource, to prevent [CRIME attacks](https://docs.google.com/presentation/d/11eBmGiHbYcHR9gL5nDyZChu_-lCa2GizeuOfaLU2HOU/view).
 
-# Users
+# Agents
 Entities are objects that can be acted upon. Agents are objects that can act upon entities. Agents are entities, because an agent can attempt an action on another agent. An action is when an agent attempts to modify the state of the program in some method. An action is attempted, upon when it is either `SUCCESSFUL` or `REJECTED`.
 ## Logging
 All attempted actions should be logged in a quickly-searchable format. Logs should include the agent that attempted the action, a timestamp of when the action was attempted, relevant information about the attempted action, and whether the action succeeded. Failed actions SHOULD be explicitly reported to whoever monitors the status of the software. Upon an action failing that is determined to be 'suspicious' MUST result in an explicit alert to the manager. For example, a student attempting to access a teacher page may not be a suspicious action, but a request to change a student's grades that has an appropriate session UUID for a teacher, but fails to offer a valid CSRF token is a suspicious action. In addition, an anonymous user (identified by a same anonymous session UUID or IP address) that makes frequent failed attempts to log in is a suspicious action.
